@@ -48,19 +48,12 @@ jobs:
           python -m pip install buildozer
           python -m pip install "Cython<3"
 
-      - name: Build APK
+      - name: Build APK (with auto-accepted licenses)
         run: |
-          buildozer android debug
+          yes | buildozer android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Android-APK
           path: bin/*.apk
-     - name: Accept Android SDK Licenses
-        run: |
-          yes | /home/runner/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=/home/runner/.buildozer/android/platform/android-sdk --licenses || true
-
-      - name: Build APK
-        run: |
-          buildozer android debug
